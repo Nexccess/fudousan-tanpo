@@ -57,7 +57,7 @@
 <article>
 <h3>メール</h3>
 <p>公式HPに移動します。</p>
-<a class="button lime" href="https://nexccess.com/#contact">公式HPのお問い合わせへ <span aria-hidden="true">↗</span></a>
+<a class="button lime" href="https://nexccess.com/?project_c_source=lp_referral&amp;project_c_article=fudousan-tanpo-lp#contact">公式HPのお問い合わせへ <span aria-hidden="true">↗</span></a>
 </article>
 <article>
 <h3>公式LINE</h3>
@@ -81,5 +81,29 @@
 </main>
 <footer><div class="shell"><a href="https://nexccess.com/">合同会社Nexccess</a><span>神奈川県横浜市中区桜木町一丁目101番地1</span></div></footer>
 <div class="bottom-cta"><a class="button" href="#contact">お問い合わせ方法を選ぶ <span aria-hidden="true">↓</span></a></div>
+<script>
+/* Project C: fixed source categories only; no storage or extra requests. */
+(function(){
+  "use strict";
+  var u=new URL(location.href), source="lp_referral", host="";
+  var social=["facebook","hatena","threads","note","linkedin"], utm=u.searchParams.get("utm_source");
+  if (u.searchParams.get("utm_campaign")==="project_c" && u.searchParams.get("utm_medium")==="organic_social" && social.indexOf(utm)!==-1) {
+    source=utm;
+  } else {
+    try {host=new URL(document.referrer).hostname.toLowerCase();} catch(e) {}
+    if (/^(www\.)?google\.(com|co\.jp)$/.test(host)) source="google_search";
+    else if (/^(www\.)?bing\.com$/.test(host)) source="bing_search";
+  }
+  document.querySelectorAll("a[href]").forEach(function(a){
+    try {
+      var target=new URL(a.getAttribute("href"),u);
+      if (target.protocol!=="https:" || ["nexccess.com","www.nexccess.com"].indexOf(target.hostname)===-1 || target.pathname!=="/" || target.hash!=="#contact") return;
+      target.searchParams.set("project_c_source",source);
+      target.searchParams.set("project_c_article","fudousan-tanpo-lp");
+      a.setAttribute("href",target.href);
+    } catch(e) {}
+  });
+}());
+</script>
 </body>
 </html>
